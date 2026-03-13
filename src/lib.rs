@@ -82,8 +82,9 @@
 //!
 //! It is possible to embed resources in Windows executables built on non-Windows hosts. There are two ways to do this:
 //!
-//! When targetting `*-pc-windows-gnu`, `*-w64-mingw32-windres` is attempted by default, for `*-pc-windows-msvc` it's `llvm-rc`,
-//! this can be overriden by setting `RC_$TARGET`, `RC_${TARGET//-/_}`, or `RC` environment variables.
+//! When targetting `*-pc-windows-gnu`, `*-w64-mingw32-windres` is attempted by default.
+//! For `*-pc-windows-msvc`, the default is `llvm-rc` on non-Windows hosts and `rc.exe` on native Windows MSVC.
+//! Either can be overriden by setting `RC_$TARGET`, `RC_${TARGET//-/_}`, or `RC` environment variables.
 //!
 //! When compiling with LLVM-RC, an external C compiler is used to preprocess the resource,
 //! preloaded with configuration from
